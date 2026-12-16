@@ -57,3 +57,7 @@ Das Skript prüft Format, Lints, Tests und bekannte Sicherheitslücken der Abhä
 Danach in Portainer den Stack mit „Re-pull image“ aktualisieren. Für eine ältere Version im Stack `LATEX_BUILDER_TAG=0.1.0` setzen.
 
 ## Changelog
+
+### 0.1.0 (2026-12-16)
+
+- Erste Version: PDF aus LaTeX per POST /build mit pdflatex, ohne Shell-Escape, Dateizugriff nur im Auftragsverzeichnis, Zeitlimit und begrenzte Parallelität
