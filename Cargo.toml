@@ -1,0 +1,16 @@
+[package]
+name = "latex-builder"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "multipart", "tokio"] }
+tokio = { version = "1", features = ["fs", "macros", "net", "process", "rt", "signal", "sync", "time"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
