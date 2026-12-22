@@ -56,6 +56,10 @@ Danach in Portainer den Stack mit „Re-pull image“ aktualisieren. Für eine �
 
 ## Changelog
 
+### 0.1.1 (2026-12-22)
+
+- Interner Umbau: gemeinsamer Code kommt aus immobilien-stack
+
 ### 0.1.0 (2026-12-16)
 
 - Erste Version: PDF aus LaTeX per POST /build mit pdflatex, ohne Shell-Escape, Dateizugriff nur im Auftragsverzeichnis, Zeitlimit und begrenzte Parallelität
