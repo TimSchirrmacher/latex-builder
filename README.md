@@ -46,13 +46,11 @@ curl -F brief.tex=@brief.tex -o brief.pdf http://latex-builder:8080/build
 
 ## Neue Version bauen
 
-```sh
-./build.sh "Was sich geändert hat"         # 0.1.0 -> 0.1.1
-./build.sh minor "Neue Funktion"           # 0.1.1 -> 0.2.0
-./build.sh major "Inkompatible Änderung"   # 0.2.0 -> 1.0.0
-```
+Gebaut wird mit dem Skript aus [immobilien-stack](https://github.com/TimSchirrmacher/immobilien-stack#neue-version-eines-service-bauen), das Repo muss daneben liegen. Dort steht auch der gemeinsame Code (`common`).
 
-Das Skript prüft Format, Lints, Tests und bekannte Sicherheitslücken der Abhängigkeiten (`cargo audit`), baut und pusht nach `registry.vmtim.uk/latex-builder`, signiert das Image mit cosign ([Schlüssel einrichten](https://github.com/TimSchirrmacher/immobilien-stack#images-signieren)) und trägt die Version unten im Changelog ein.
+```sh
+../immobilien-stack/build.sh latex-builder "Was sich geändert hat"
+```
 
 Danach in Portainer den Stack mit „Re-pull image“ aktualisieren. Für eine ältere Version im Stack `LATEX_BUILDER_TAG=0.1.0` setzen.
 
