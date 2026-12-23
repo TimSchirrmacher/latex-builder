@@ -9,3 +9,6 @@ anyhow = "1"
 common = { path = "../immobilien-stack/common", features = ["http"] }
 axum = { version = "0.8", default-features = false, features = ["http1", "multipart", "tokio"] }
 tokio = { version = "1", features = ["fs", "macros", "net", "process", "rt", "signal", "sync", "time"] }
+
+[dev-dependencies]
+common = { path = "../immobilien-stack/common", features = ["testing"] }

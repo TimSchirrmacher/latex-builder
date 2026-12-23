@@ -2,6 +2,8 @@
 //! `POST /build` mit den Dateien als multipart/form-data, Antwort ist das PDF.
 
 mod job;
+#[cfg(test)]
+mod tests;
 
 use std::{net::Ipv4Addr, process::ExitCode, sync::Arc, time::Duration};
 
@@ -38,21 +40,25 @@ async fn run() -> Result<()> {
     let parallel: usize = parse("MAX_PARALLEL", "2")?;
     let timeout: u64 = parse("BUILD_TIMEOUT_SECONDS", "60")?;
     eprintln!("{}", job::engine_version().await?);
-    let state = Arc::new(AppState {
-        slots: Semaphore::new(parallel.max(1)),
-        timeout: Duration::from_secs(timeout),
-    });
-    let app = Router::new()
-        .route("/build", post(build))
-        .route("/health", get(|| async { "ok" }))
-        .layer(DefaultBodyLimit::max(BODY_LIMIT))
-        .with_state(state);
+    let app = app(parallel, Duration::from_secs(timeout));
     let listener = tokio::net::TcpListener::bind((Ipv4Addr::UNSPECIFIED, port)).await?;
     eprintln!("LaTeX-Builder läuft auf Port {port}");
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     Ok(())
+}
+
+fn app(parallel: usize, timeout: Duration) -> Router {
+    let state = Arc::new(AppState {
+        slots: Semaphore::new(parallel.max(1)),
+        timeout,
+    });
+    Router::new()
+        .route("/build", post(build))
+        .route("/health", get(|| async { "ok" }))
+        .layer(DefaultBodyLimit::max(BODY_LIMIT))
+        .with_state(state)
 }
 
 /// Teile der Anfrage: je Datei ein Teil mit Dateinamen, dazu optional das Feld `main` mit dem
